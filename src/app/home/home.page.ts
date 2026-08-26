@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { StorageService } from '../service/storage';
 
 type Card = {
   id: number;
@@ -16,12 +17,12 @@ type Card = {
 })
 export class HomePage {
 
-  pairs = 8;
+  pairs = 4;
   emojis = [
-    '🍎', '🍊', '🍌', '🍉',
-    '🍇', '🍓', '🍍', '🥭',
-    '🥝', '🍒', '🍑', '🍋',
-    '🥥', '🥑', '🍐', '🫐'
+    'CO', 'US', 'BR', 'AL',
+    'MX', 'ES', 'FR', 'JP',
+    'PE', 'CH', 'AW', 'CA',
+    'AX', 'BF', 'BB', 'BE'
   ]
 
   cards: Card[] = [];
@@ -30,10 +31,13 @@ export class HomePage {
   boardLocked = false;
   attempts: number = 0;
   matches: number = 0;
+  bestAttemps: number = 0;
 
-  constructor() { }
+  constructor(private storageService: StorageService) { }
 
-  ngOnInit() {
+  async ngOnInit() {
+    await this.storageService.init();
+    this.bestAttemps = await this.storageService.getBetsAttempts();
     this.newGame();
   }
 
@@ -50,12 +54,17 @@ export class HomePage {
       { id: i * 2 + 1, key: 'k' + i, emoji: e, revealed: false, matched: false }
     ]));
 
+
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [deck[i], deck[j]] = [deck[j], deck[i]];
     }
 
     this.cards = deck;
+  }
+
+  flagUrl(code: string): string {
+    return `https://flagsapi.com/${code}/flat/64.png`
   }
 
   onCardClick(card: Card) {
@@ -84,6 +93,10 @@ export class HomePage {
         this.secondPick.matched = true;
         this.matches++;
         this.resetPick();
+        if (this.finished) {
+          console.log('Entro');
+          this.onGameFinish()
+        }
       } else {
 
         setTimeout(() => {
@@ -95,11 +108,20 @@ export class HomePage {
     }
   }
 
+  private async onGameFinish() {
+    await this.storageService.saveHistory({
+      fecha: new Date().toISOString(),
+      attempts: this.attempts,
+      win: true
+    })
+  }
+
   resetPick() {
     this.firstPick = null;
     this.secondPick = null;
     this.boardLocked = false;
   }
+
   get finished() {
     return this.matches === this.pairs;
   }

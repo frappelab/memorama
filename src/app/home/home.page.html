@@ -12,6 +12,9 @@
       <span>Pares:&nbsp;</span><ion-badge>{{ matches }}/{{ pairs }}</ion-badge>
     </ion-chip>
     <ion-chip>
+      <span>Mejor Intento:&nbsp;</span><ion-badge>{{ bestAttemps }}</ion-badge>
+    </ion-chip>
+    <ion-chip>
       <span>Intentos:&nbsp;</span><ion-badge>{{ attempts }}</ion-badge>
     </ion-chip>
     <ion-button size="small" fill="outline" (click)="newGame()">Reiniciar</ion-button>
@@ -22,14 +25,12 @@
   <ion-grid class="board">
     <ion-row>
       <ion-col size="3" size-md="2" size-lg="2" *ngFor="let c of cards">
-        <button class="card"
-                [class.revealed]="c.revealed || c.matched"
-                [class.matched]="c.matched"
-                [disabled]="boardLocked || c.matched"
-                (click)="onCardClick(c)">
- 
+        <button class="card" [class.revealed]="c.revealed || c.matched" [class.matched]="c.matched"
+          [disabled]="boardLocked || c.matched" (click)="onCardClick(c)">
+
           <div class="face back">?</div>
-          <div class="face front">{{ c.emoji }}</div>
+          <div class="face front"><img [src]="flagUrl(c.emoji)" alt=""></div>
+          <!-- <div class="face front">{{ c.emoji }}</div> -->
         </button>
       </ion-col>
     </ion-row>
