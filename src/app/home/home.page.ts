@@ -94,7 +94,6 @@ export class HomePage {
         this.matches++;
         this.resetPick();
         if (this.finished) {
-          console.log('Entro');
           this.onGameFinish()
         }
       } else {
@@ -113,7 +112,11 @@ export class HomePage {
       fecha: new Date().toISOString(),
       attempts: this.attempts,
       win: true
-    })
+    });
+    const isRecord = await this.storageService.saveBestAttemptsIfRecord(this.attempts);
+    if(isRecord){
+      this.bestAttemps  = this.attempts;
+    }
   }
 
   resetPick() {
