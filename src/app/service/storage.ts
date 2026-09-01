@@ -26,6 +26,11 @@ export class StorageService {
     return value ? Number(value) : 0;
   }
 
+  async getHistory(): Promise<PartidaHistorial[]> {
+    const historial = (await this.ionicStorage?.get('history')) ?? [];
+    return historial;
+  }
+
   async saveBestAttemptsIfRecord(attempts: number): Promise<any> {
     const current = await this.getBetsAttempts();
     const isRecord = current === 0 || attempts < current;
@@ -40,7 +45,6 @@ export class StorageService {
   async saveHistory(entry: PartidaHistorial): Promise<void> {
     const history = (await this.ionicStorage?.get('history')) ?? [];
     history.push(entry);
-    console.log(history);
     await this.ionicStorage?.set('history', history);
   }
 }

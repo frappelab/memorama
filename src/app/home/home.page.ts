@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { StorageService } from '../service/storage';
+import { PartidaHistorial, StorageService } from '../service/storage';
 
 type Card = {
   id: number;
@@ -32,6 +32,8 @@ export class HomePage {
   attempts: number = 0;
   matches: number = 0;
   bestAttemps: number = 0;
+  history: PartidaHistorial[] = [];
+  isHistoryOpen = false;
 
   constructor(private storageService: StorageService) { }
 
@@ -124,6 +126,15 @@ export class HomePage {
     this.secondPick = null;
     this.boardLocked = false;
   }
+
+ async openHistory(){
+   this.history = await this.storageService.getHistory();
+   this.isHistoryOpen = true;
+ }
+
+ closeHistory(){
+  this.isHistoryOpen = false;
+ }
 
   get finished() {
     return this.matches === this.pairs;
