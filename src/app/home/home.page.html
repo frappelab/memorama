@@ -8,6 +8,14 @@
 
 <ion-content>
 
+<ion-button id="present-alert">Partida nueva</ion-button>
+<ion-alert
+  trigger="present-alert"
+  header="Ingrese su nombre"
+  [buttons]="alertButtons"
+  [inputs]="alertInputs"
+></ion-alert>
+
 
   <ion-button (click)="openHistory()" expand="block">Abrir</ion-button>
 

@@ -17,6 +17,20 @@ type Card = {
 })
 export class HomePage {
 
+  public alertButtons = [{
+    text: 'OK', handler: (data: any) => {
+      console.log(data.nombre);
+      //llega lo que hya en el input;
+    }
+  }];
+  
+  public alertInputs = [
+    {
+      name: "nombre",
+      placeholder: 'Nombre'
+    }
+  ];
+
   pairs = 4;
   emojis = [
     'CO', 'US', 'BR', 'AL',
@@ -116,8 +130,8 @@ export class HomePage {
       win: true
     });
     const isRecord = await this.storageService.saveBestAttemptsIfRecord(this.attempts);
-    if(isRecord){
-      this.bestAttemps  = this.attempts;
+    if (isRecord) {
+      this.bestAttemps = this.attempts;
     }
   }
 
@@ -127,14 +141,14 @@ export class HomePage {
     this.boardLocked = false;
   }
 
- async openHistory(){
-   this.history = await this.storageService.getHistory();
-   this.isHistoryOpen = true;
- }
+  async openHistory() {
+    this.history = await this.storageService.getHistory();
+    this.isHistoryOpen = true;
+  }
 
- closeHistory(){
-  this.isHistoryOpen = false;
- }
+  closeHistory() {
+    this.isHistoryOpen = false;
+  }
 
   get finished() {
     return this.matches === this.pairs;
